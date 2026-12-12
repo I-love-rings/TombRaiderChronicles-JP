@@ -1,0 +1,32 @@
+# 公開するものだけを並べる。ゲームのデータ・英語の原文（orig/・text/strings_en.txt・work/）、
+# 書き起こしと翻訳の作業ファイル、フォント本体、DDrawCompat の dll、ビルドの出力（build/・配布用/。配布物は Releases に置く）は公開しない
+/*
+!/.gitignore
+!/.gitattributes
+!/LICENSE
+!/README.md
+!/src/
+!/dist_src/
+!/text/
+/text/*
+!/text/strings_ja.txt
+!/text/subtitles_ja.txt
+!/text/tr5jp.ini
+!/tools/
+/tools/*
+!/tools/build.sh
+!/tools/build_font.py
+!/tools/build_subs.py
+!/tools/check_text.py
+!/tools/extract.py
+!/tools/dump_dat.py
+!/tools/make_dist.py
+!/tools/tr5dis.py
+!/fonts/
+/fonts/*
+!/fonts/OFL_BIZUDPGothic.txt
+!/third_party/
+/third_party/*
+!/third_party/DDrawCompat/
+/third_party/DDrawCompat/*
+!/third_party/DDrawCompat/LICENSE.txt

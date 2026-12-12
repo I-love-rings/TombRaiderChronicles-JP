@@ -1,0 +1,62 @@
+@echo off
+setlocal
+rem Tomb Raider: Chronicles 日本語化パッチ 適用
+set "SRC=%~dp0files"
+if not exist "%SRC%\ddraw.dll" (
+  echo files フォルダが見つかりません。zip を展開したフォルダから実行してください。
+  goto :end
+)
+call :findgame
+if not defined GAME goto :end
+
+echo.
+echo 適用先: %GAME%
+echo.
+if exist "%GAME%dinput.dll" if not exist "%GAME%TR5JP\" (
+  if not exist "%GAME%dinput.dll.jpbak" (
+    echo 既存の dinput.dll を dinput.dll.jpbak に退避します。
+    ren "%GAME%dinput.dll" dinput.dll.jpbak
+  )
+)
+copy /y "%SRC%\dinput.dll" "%GAME%dinput.dll" >nul || goto :fail
+xcopy "%SRC%\TR5JP" "%GAME%TR5JP\" /e /i /y /q >nul || goto :fail
+rem GOG 同梱の DDrawCompat v0.4.0 は新しい Windows で起動時に止まるため v0.7.2 に入れ替える
+if exist "%GAME%ddraw.dll.tr5jp_backup" goto :ddraw_copy
+if exist "%GAME%TR5JP\ddraw_added.txt" goto :ddraw_copy
+if exist "%GAME%ddraw.dll" (
+  echo 元の ddraw.dll を ddraw.dll.tr5jp_backup に退避します。
+  ren "%GAME%ddraw.dll" ddraw.dll.tr5jp_backup || goto :fail
+) else (
+  echo ddraw.dll は元はありませんでした> "%GAME%TR5JP\ddraw_added.txt"
+)
+:ddraw_copy
+copy /y "%SRC%\ddraw.dll" "%GAME%ddraw.dll" >nul || goto :fail
+echo 日本語化パッチを適用しました。ゲームを起動してください。
+goto :end
+
+:fail
+echo ファイルのコピーに失敗しました。ゲームを終了してから、もう一度実行してください。
+echo （ゲームが Program Files にある場合は、右クリックから「管理者として実行」してください）
+goto :end
+
+:findgame
+set "GAME="
+if exist "%~dp0PCTomb5.exe" set "GAME=%~dp0"
+if not defined GAME if exist "%~dp0..\PCTomb5.exe" set "GAME=%~dp0..\"
+if not defined GAME for /f "tokens=2,*" %%a in ('reg query "HKLM\SOFTWARE\WOW6432Node\GOG.com\Games\1207663523" /v path 2^>nul ^| find /i "path"') do set "GAME=%%b\"
+if defined GAME if not exist "%GAME%PCTomb5.exe" set "GAME="
+if defined GAME exit /b 0
+echo ゲームのフォルダが見つかりませんでした。
+echo PCTomb5.exe があるフォルダのパスを入力してください（エクスプローラーからフォルダをドラッグしても入力できます）。
+set /p "GAME=> "
+if not defined GAME exit /b 1
+set "GAME=%GAME:"=%"
+if not "%GAME:~-1%"=="\" set "GAME=%GAME%\"
+if exist "%GAME%PCTomb5.exe" exit /b 0
+echo そのフォルダには PCTomb5.exe がありません。
+set "GAME="
+exit /b 1
+
+:end
+echo.
+pause

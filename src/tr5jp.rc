@@ -1,0 +1,24 @@
+#include <winver.h>
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_DLL
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "041104B0"
+    BEGIN
+      VALUE "FileDescription", "Tomb Raider: Chronicles Japanese patch (dinput proxy)"
+      VALUE "FileVersion", "1.0.0"
+      VALUE "ProductName", "Tomb Raider: Chronicles 日本語化パッチ"
+      VALUE "ProductVersion", "1.0.0"
+      VALUE "OriginalFilename", "dinput.dll"
+      VALUE "InternalName", "tr5jp"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0411, 1200
+  END
+END

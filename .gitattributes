@@ -1,0 +1,9 @@
+*.bat text eol=crlf
+*.ini text eol=crlf
+*.py text eol=lf
+*.c text eol=lf
+*.inc text eol=lf
+*.rc text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.txt text eol=lf

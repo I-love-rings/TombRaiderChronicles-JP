@@ -1,0 +1,55 @@
+@echo off
+setlocal
+rem Tomb Raider: Chronicles 日本語化パッチ 解除
+call :findgame
+if not defined GAME goto :end
+
+echo.
+echo 解除するフォルダ: %GAME%
+echo.
+if not exist "%GAME%TR5JP\" (
+  echo 日本語化パッチは適用されていません。
+  goto :end
+)
+del /q "%GAME%dinput.dll" 2>nul
+if exist "%GAME%dinput.dll" goto :fail
+if exist "%GAME%ddraw.dll.tr5jp_backup" (
+  del /q "%GAME%ddraw.dll" 2>nul
+  ren "%GAME%ddraw.dll.tr5jp_backup" ddraw.dll
+  echo 元の ddraw.dll を戻しました。
+) else if exist "%GAME%TR5JP\ddraw_added.txt" (
+  del /q "%GAME%ddraw.dll" 2>nul
+)
+rmdir /s /q "%GAME%TR5JP"
+if exist "%GAME%dinput.dll.jpbak" (
+  ren "%GAME%dinput.dll.jpbak" dinput.dll
+  echo 退避していた dinput.dll を元に戻しました。
+)
+echo 日本語化パッチを外しました（英語に戻ります）。
+goto :end
+
+:fail
+echo dinput.dll を削除できませんでした。ゲームを終了してから、もう一度実行してください。
+goto :end
+
+:findgame
+set "GAME="
+if exist "%~dp0PCTomb5.exe" set "GAME=%~dp0"
+if not defined GAME if exist "%~dp0..\PCTomb5.exe" set "GAME=%~dp0..\"
+if not defined GAME for /f "tokens=2,*" %%a in ('reg query "HKLM\SOFTWARE\WOW6432Node\GOG.com\Games\1207663523" /v path 2^>nul ^| find /i "path"') do set "GAME=%%b\"
+if defined GAME if not exist "%GAME%PCTomb5.exe" set "GAME="
+if defined GAME exit /b 0
+echo ゲームのフォルダが見つかりませんでした。
+echo PCTomb5.exe があるフォルダのパスを入力してください（エクスプローラーからフォルダをドラッグしても入力できます）。
+set /p "GAME=> "
+if not defined GAME exit /b 1
+set "GAME=%GAME:"=%"
+if not "%GAME:~-1%"=="\" set "GAME=%GAME%\"
+if exist "%GAME%PCTomb5.exe" exit /b 0
+echo そのフォルダには PCTomb5.exe がありません。
+set "GAME="
+exit /b 1
+
+:end
+echo.
+pause
